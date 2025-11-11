@@ -8,6 +8,7 @@ import 'package:ecommerce_app/screens/product_detail_screen.dart';
 import 'package:ecommerce_app/providers/cart_provider.dart'; // 1. ADD THIS
 import 'package:ecommerce_app/screens/cart_screen.dart'; // 2. ADD THIS
 import 'package:provider/provider.dart'; // 3. ADD THIS
+import 'package:ecommerce_app/screens/order_history_screen.dart';
 
 
 class HomeScreen extends StatefulWidget {
@@ -52,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
       await FirebaseAuth.instance.signOut();
       // Optionally navigate to the login/auth screen after sign out
       // if (mounted) {
-      //   Navigator.of(context).pushReplacementNamed('/auth');
+      //   Navigator.of(context).pushReplacementNamed('/auth');
       // }
     } catch (e) {
       debugPrint("Error signing out: $e");
@@ -71,20 +72,21 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
 
         actions: [
+          // 1. Your existing Cart Icon (from image_f51619.png)
           Consumer<CartProvider>(
-      // 2. The "builder" function rebuilds *only* the icon
+            // 2. The "builder" function rebuilds *only* the icon
             builder: (context, cart, child) {
-     // 3. The "Badge" widget adds a small label
+              // 3. The "Badge" widget adds a small label
               return Badge(
-     // 4. Get the count from the provider
+                // 4. Get the count from the provider
                 label: Text(cart.itemCount.toString()),
-     // 5. Only show the badge if the count is > 0
+                // 5. Only show the badge if the count is > 0
                 isLabelVisible: cart.itemCount > 0,
-     // 6. This is the child (our icon button)
+                // 6. This is the child (our icon button)
                 child: IconButton(
                   icon: const Icon(Icons.shopping_cart),
                   onPressed: () {
-       // 7. Navigate to the CartScreen
+                    // 7. Navigate to the CartScreen
                     Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (context) => const CartScreen(),
@@ -94,8 +96,23 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               );
             },
-         ),
-          // Admin Panel button only for admins
+          ),
+
+          // 2. ADD THIS NEW BUTTON -- (from image_f51619.png)
+          IconButton(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const OrderHistoryScreen(), // (from image_f518c5.png)
+                ),
+              );
+            },
+            icon: const Icon(Icons.receipt_long), // A "receipt" icon
+            tooltip: 'My Orders',
+          ),
+
+
+          // 3. Your existing Admin Icon (if admin) (from image_f518c5.png)
           if (_userRole == 'admin')
             IconButton(
               icon: const Icon(Icons.admin_panel_settings),
@@ -109,7 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
 
-          // Logout button
+          // 4. Your existing Logout Icon (from image_f518c5.png/image_f518cb.png)
           IconButton(
             icon: const Icon(Icons.logout),
             tooltip: 'Logout',
